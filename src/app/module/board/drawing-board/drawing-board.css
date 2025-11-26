@@ -1,0 +1,92 @@
+:host {
+  /* Variáveis baseadas no seu menu */
+  --primary-purple: #250052;
+  --bg-light: #F5EDFF;
+  --shadow-strong: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+}
+
+.board-container {
+  padding-left: 2vw;
+  margin-right: 2vw;
+  padding-top: 2vh;
+  height: 95vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+}
+
+.toolbar {
+  background-color: var(--bg-light);
+  border-radius: 2vh;
+  padding: 1.5vh 2vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-strong);
+  color: var(--primary-purple);
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  font-size: 2.2vh;
+  font-weight: 500;
+}
+
+input[type="range"] {
+  accent-color: var(--primary-purple);
+  cursor: pointer;
+}
+
+input[type="color"] {
+  border: none;
+  width: 4vh;
+  height: 4vh;
+  cursor: pointer;
+  background: none;
+  border-radius: 50%;
+}
+
+.actions {
+  display: flex;
+  gap: 1.5vw;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-purple);
+  transition: 0.3s;
+}
+
+.icon-btn span {
+  font-size: 4vh;
+}
+
+.icon-btn:hover {
+  transform: scale(1.1);
+}
+
+.icon-btn.delete:hover {
+  color: #b71c1c;
+}
+
+.canvas-wrapper {
+  flex-grow: 1;
+  background-color: white;
+  border-radius: 2vh;
+  box-shadow: var(--shadow-strong);
+  overflow: hidden;
+  position: relative;
+  cursor: crosshair;
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+}

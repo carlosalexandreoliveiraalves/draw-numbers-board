@@ -1,0 +1,23 @@
+/* home.css */
+.main-div {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  gap: 20;
+}
+
+.sidenav-container {
+  flex-shrink: 0;
+  width: 25.4vw;
+  height: 100%;
+}
+
+
+.content-container {
+  flex-grow: 1;
+  height: 100%;
+  overflow: auto;
+  position: relative;
+}

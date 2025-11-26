@@ -1,0 +1,65 @@
+.main-side-nav {
+  display: flex;
+  flex-direction: column;
+  padding-left: 1vw;
+  padding-right: 1vw;
+  background-color: #F5EDFF;
+  height: 100%;
+  padding-top: 1vh;
+  border-radius: 0px 5vh 0px 0px;
+  box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+ width: 100%;
+  box-sizing: border-box;
+}
+.top-div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  user-select: none;
+  margin-bottom: 5vh;
+}
+
+.top-div h1 {
+  font-size: 3vh;
+  font-weight: 500;
+  color: #250052;
+}
+
+.top-div > img {
+  width: 15vh;
+  height: 15vh;
+  border-radius: 50%;
+}
+
+.middle-div > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4vh;
+}
+
+.middle-div > ul > li {
+  font-size: 3vh;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1vw;
+  color: black;
+}
+
+
+.middle-div > ul > li:hover {
+  transform: scale(1.1);
+  transition: 0.3s;
+  margin-left: 2vw;
+}
+
+.middle-div > ul > li > span {
+  font-size: 4vh;
+  color: #250052;
+}
+
+button,
+a {
+  cursor: pointer;
+}
