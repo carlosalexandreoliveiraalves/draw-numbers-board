@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, signal, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, inject, signal, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { drawingService } from '../services/drawing-board';
 
 @Component({
   selector: 'app-drawing-board',
@@ -11,16 +12,20 @@ import { FormsModule } from '@angular/forms';
 export class DrawingBoard implements AfterViewInit {
   @ViewChild('canvas') canvasRef!: ElementRef<HTMLCanvasElement>;
 
-  isDrawing = false;
-  lineWidth = signal(5);
+  private drawingService = inject(drawingService);
+  lineWidth = signal(50);
   strokeColor = signal('#250052');
+
+  drawnLabel = signal('');
+  isUploading = signal(false);
+
+  isDrawing = false;
   private ctx!: CanvasRenderingContext2D;
 
   ngAfterViewInit(): void {
     const canvas = this.canvasRef.nativeElement;
     this.ctx = canvas.getContext('2d')!;
 
-    // Ajusta o tamanho do canvas para o tamanho do elemento pai visual
     this.resizeCanvas();
     window.addEventListener('resize', () => this.resizeCanvas());
   }
@@ -31,7 +36,6 @@ export class DrawingBoard implements AfterViewInit {
     if (parent) {
       canvas.width = parent.clientWidth;
       canvas.height = parent.clientHeight;
-      // Reaplicar estilos de contexto após resize
       this.updateContextStyles();
     }
   }
@@ -47,12 +51,12 @@ export class DrawingBoard implements AfterViewInit {
   startDrawing(e: MouseEvent | TouchEvent) {
     this.isDrawing = true;
     this.updateContextStyles();
-    this.draw(e); // Desenha o ponto inicial
+    this.draw(e);
   }
 
   stopDrawing() {
     this.isDrawing = false;
-    this.ctx.beginPath(); // Reseta o path para não conectar linhas distantes
+    this.ctx.beginPath(); // Quebra a linha para não conectar pontos distantes
   }
 
   draw(e: MouseEvent | TouchEvent) {
@@ -64,6 +68,7 @@ export class DrawingBoard implements AfterViewInit {
       clientX = e.clientX;
       clientY = e.clientY;
     } else {
+      // Suporte a Touch (Celular/Tablet)
       clientX = e.touches[0].clientX;
       clientY = e.touches[0].clientY;
     }
@@ -90,10 +95,44 @@ export class DrawingBoard implements AfterViewInit {
     this.strokeColor.set(color);
   }
 
+  // Download Local (Opcional, mas útil para debug)
   download() {
     const link = document.createElement('a');
     link.download = 'meu-desenho-arch-convo.png';
     link.href = this.canvasRef.nativeElement.toDataURL();
     link.click();
+  }
+
+  // --- NOVA LÓGICA: Enviar para Nuvem via Service ---
+  uploadToCloud() {
+    // 1. Validação
+    if (!this.drawnLabel()) {
+      alert('Por favor, digite qual número você desenhou!');
+      return;
+    }
+
+    // 2. Trava a UI
+    this.isUploading.set(true);
+
+    // 3. Pega a imagem crua
+    const imageBase64 = this.canvasRef.nativeElement.toDataURL('image/png');
+
+    // 4. Chama o Service
+    this.drawingService.uploadDrawing(imageBase64, this.drawnLabel()).subscribe({
+      next: (response) => {
+        console.log('Upload Sucesso:', response);
+        alert(`Salvo com sucesso! ID: ${response.id}`);
+
+        // Limpa tudo para o próximo desenho
+        this.clearBoard();
+        this.drawnLabel.set('');
+        this.isUploading.set(false);
+      },
+      error: (err: any) => {
+        console.error('Erro no upload:', err);
+        alert('Erro ao salvar no Drive. Verifique o console.');
+        this.isUploading.set(false);
+      },
+    });
   }
 }

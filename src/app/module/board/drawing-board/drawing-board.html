@@ -1,6 +1,19 @@
 <div class="board-container">
 
   <div class="toolbar">
+
+    <div class="tool-group">
+      <label>Número:</label>
+      <input
+        type="text"
+        [ngModel]="drawnLabel()"
+        (ngModelChange)="drawnLabel.set($event)"
+        placeholder="Ex: 5"
+        maxlength="2"
+        style="width: 5vw; padding: 0.5vh; border-radius: 5px; border: 1px solid #ccc;"
+      >
+    </div>
+
     <div class="tool-group">
       <label>Cor:</label>
       <input type="color" [ngModel]="strokeColor()" (ngModelChange)="changeColor($event)">
@@ -8,12 +21,19 @@
 
     <div class="tool-group">
       <label>Pincel:</label>
-      <input type="range" min="1" max="50" [ngModel]="lineWidth()" (ngModelChange)="lineWidth.set($event)">
+      <input type="range" min="25" max="70" [ngModel]="lineWidth()" (ngModelChange)="lineWidth.set($event)">
     </div>
 
     <div class="actions">
-      <button (click)="changeColor('#250052')" title="Cor Principal" class="icon-btn">
-        <span class="material-icons">brush</span>
+      <button
+        (click)="uploadToCloud()"
+        [disabled]="isUploading()"
+        [title]="isUploading() ? 'Enviando...' : 'Enviar para Dataset'"
+        class="icon-btn save"
+      >
+        <span class="material-icons">
+          {{ isUploading() ? 'hourglass_empty' : 'cloud_upload' }}
+        </span>
       </button>
 
       <button (click)="changeColor('#ffffff')" title="Borracha" class="icon-btn">
@@ -22,10 +42,6 @@
 
       <button (click)="clearBoard()" title="Limpar" class="icon-btn delete">
         <span class="material-icons">delete_outline</span>
-      </button>
-
-      <button (click)="download()" title="Salvar" class="icon-btn save">
-        <span class="material-icons">save_alt</span>
       </button>
     </div>
   </div>
