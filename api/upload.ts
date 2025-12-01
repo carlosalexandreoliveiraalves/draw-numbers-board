@@ -50,12 +50,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const processedBuffer = await sharp(inputBuffer)
       .flatten({ background: '#ffffff' })
-      .grayscale()
-      .negate()
       .resize(28, 28, {
         fit: 'contain',
-        background: { r: 0, g: 0, b: 0, alpha: 1 },
+        background: '#ffffff',
       })
+      .grayscale()
       .toFormat('png')
       .toBuffer();
 

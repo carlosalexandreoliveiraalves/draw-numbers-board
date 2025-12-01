@@ -13,7 +13,7 @@ export class DrawingBoard implements AfterViewInit {
   @ViewChild('canvas') canvasRef!: ElementRef<HTMLCanvasElement>;
 
   private drawingService = inject(drawingService);
-  lineWidth = signal(50);
+  lineWidth = signal(150);
   strokeColor = signal('#250052');
 
   drawnLabel = signal('');
